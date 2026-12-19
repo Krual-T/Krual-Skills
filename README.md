@@ -1,6 +1,6 @@
 # life-skills
 
-Reusable agent skills for **Antigravity (AGY)** and **Codex**, packaged as a dual-compatible plugin repository (`plugin.json` + `.codex-plugin/plugin.json`) sharing a single `skills/` directory.
+Reusable agent skills for **Antigravity (AGY)** and **Codex**. Each subdirectory under `skills/` is a standalone skill (`SKILL.md`) that you can symlink selectively into any workspace or global skills directory.
 
 ## Included Skills
 
@@ -9,8 +9,11 @@ Reusable agent skills for **Antigravity (AGY)** and **Codex**, packaged as a dua
 - **Engineering**: `write-technical-design`, `orchestrate-subagents`, `product-management`, `langfuse`, `develop-dsh-plugins`
 - **Methodology**: `find-methodology`
 
-## Local / Plugin Installation
+## Selective Installation (Symlink)
 
-- **Antigravity**: symlink or copy this directory to `~/.gemini/config/plugins/life-skills`, then enable it in **Plugins**.
-- **Codex**: load as a local plugin directory (reads `.codex-plugin/plugin.json` and `./skills/`).
-- **Workspace symlink**: symlink individual `skills/<name>` directories into your workspace's `.agents/skills/`.
+Link only the skills a project needs:
+
+```bash
+mkdir -p .agents/skills
+ln -s ~/Projects/life-skills/skills/write-technical-design .agents/skills/write-technical-design
+```
