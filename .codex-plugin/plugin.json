@@ -1,0 +1,35 @@
+{
+  "name": "life-skills",
+  "version": "0.1.0",
+  "description": "Reusable writing, research, engineering, and methodology skills for Codex and Antigravity.",
+  "author": {
+    "name": "Shaokun Tang"
+  },
+  "license": "MIT",
+  "keywords": [
+    "skills",
+    "writing",
+    "research",
+    "engineering",
+    "methodology"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Life Skills",
+    "shortDescription": "Writing, research, engineering, and methodology skills",
+    "longDescription": "A curated collection of reusable agent skills for technical design, research, academic/Chinese writing, PDF/slide production, and subagent orchestration.",
+    "developerName": "Shaokun Tang",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use write-technical-design to draft an architecture doc",
+      "Use research to investigate and compare options",
+      "Use ai-writing-rules to polish this document"
+    ],
+    "brandColor": "#2563EB",
+    "screenshots": []
+  }
+}
