@@ -1,4 +1,4 @@
-# life-skills
+# Krual-Skills
 
 Reusable agent skills for **Antigravity (AGY)** and **Codex**. Each subdirectory under `skills/` is a standalone skill (`SKILL.md`) that you can symlink selectively into any workspace or global skills directory.
 
@@ -15,5 +15,5 @@ Link only the skills a project needs:
 
 ```bash
 mkdir -p .agents/skills
-ln -s ~/Projects/life-skills/skills/write-technical-design .agents/skills/write-technical-design
+ln -s ~/Projects/Krual-Skills/skills/write-technical-design .agents/skills/write-technical-design
 ```
