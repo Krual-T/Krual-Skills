@@ -17,3 +17,7 @@ Link only the skills a project needs:
 mkdir -p .agents/skills
 ln -s ~/Projects/Krual-Skills/skills/write-technical-design .agents/skills/write-technical-design
 ```
+
+## External Skills
+
+Upstream skills maintained and installed via official CLIs or marketplaces (not vendored into `skills/`) are documented in [EXTERNAL_SKILLS.md](./EXTERNAL_SKILLS.md), including **Modern Web Guidance**.
