@@ -1,61 +1,51 @@
-# External Skills
+# External Skills & CLI Tools
 
-Upstream-maintained skills that are better installed via their official CLI or package manager rather than vendored into `skills/`.
+Upstream-maintained skills and agent CLI tools installed via their official package managers rather than vendored into `skills/`.
 
-## Modern Web Guidance (`GoogleChrome/modern-web-guidance`)
+## Chrome DevTools CLI / MCP (`ChromeDevTools/chrome-devtools-mcp`)
 
-Stewarded by the Chrome, Edge, Firefox, and MDN teams. The installed skill is a lightweight trigger (`SKILL.md`), while search, guide retrieval, and legacy-pattern scanning run locally through the zero-dependency `modern-web-guidance` npm CLI (offline semantic + BM25 search once cached).
+Official Google Chrome DevTools CLI and MCP server built on CDP and Puppeteer. Provides interactive browser control, viewport/full-page/element screenshots, `.mp4` screencasts, source-mapped console inspection, network request/response dumps, CSS style inspection, performance traces, heap snapshots, and Lighthouse audits.
 
-- Upstream repository: https://github.com/GoogleChrome/modern-web-guidance
-- Documentation: https://developer.chrome.com/docs/modern-web-guidance
-- Requirements: Node.js >= 22
+- Upstream repository: https://github.com/ChromeDevTools/chrome-devtools-mcp
+- Requirements: Node.js LTS, Google Chrome
 
-### Install (Recommended: npm CLI)
-
-Install globally for Antigravity CLI and Codex (non-interactive, skips `chrome-extensions` by default):
+### Install Globally (Recommended: Decoupled CLI)
 
 ```bash
-DISABLE_TELEMETRY=1 npx -y modern-web-guidance@latest install -g -a antigravity-cli -a codex -y --no-telemetry
+npm i -g chrome-devtools-mcp@latest
+chrome-devtools --version
 ```
 
-Or run the interactive installer to pick target agents and optional skill packs (such as `chrome-extensions`):
+The package bundles official agent skills under `$(npm root -g)/chrome-devtools-mcp/skills/`:
+
+- `chrome-devtools-cli` — primary CLI workflow (recommended as the main entry)
+- Specialized debugging skills (load on demand): `debug-optimize-lcp`, `memory-leak-debugging`, `cookie-debugging`, `a11y-debugging`, `inspect-in-devtools`, `troubleshooting`
+
+### Privacy & Telemetry Opt-Out
+
+Set in your shell environment to disable anonymous usage statistics and update checks:
 
 ```bash
-npx modern-web-guidance@latest install --choose
+export CHROME_DEVTOOLS_MCP_NO_USAGE_STATISTICS=1
+export CHROME_DEVTOOLS_MCP_NO_UPDATE_CHECKS=1
 ```
 
-This installs the skill to `~/.agents/skills/modern-web-guidance` and registers it with the selected agents.
+### Remote Browser Debugging (SSH / Tailscale)
 
-### Alternative: Native Agent Plugins
-
-If you prefer managing updates through each agent's built-in plugin system instead of `npx skills`:
-
-- **Antigravity**: Install **Modern Web Guidance** from the Agent Marketplace (or `agy plugin install https://github.com/GoogleChrome/modern-web-guidance`).
-- **Codex**:
-  ```bash
-  codex plugin marketplace add GoogleChrome/modern-web-guidance
-  codex plugin add modern-web-guidance@googlechrome
-  ```
+1. Start Chrome on the target machine with a dedicated debug profile (Chrome 136+ requires a non-default `--user-data-dir`):
+   ```bash
+   google-chrome --remote-debugging-port=9222 --user-data-dir=/tmp/chrome-debug-profile
+   ```
+2. Forward port `9222` to localhost over SSH (never expose `9222` on `0.0.0.0`):
+   ```bash
+   ssh -N -L 127.0.0.1:19222:127.0.0.1:9222 <remote-host>
+   ```
+3. Point `chrome-devtools-mcp` / CLI at `--browserUrl=http://127.0.0.1:19222`.
 
 ### Update & Uninstall
 
 ```bash
-# Update installed skills
-npx modern-web-guidance@latest update
-
+npm i -g chrome-devtools-mcp@latest
 # Uninstall
-npx modern-web-guidance@latest uninstall
+chrome-devtools stop && npm uninstall -g chrome-devtools-mcp
 ```
-
-### Verify & Common Options
-
-```bash
-# Verify local CLI search works
-npx -y modern-web-guidance@latest search "confirmation modal dialog"
-
-# Use offline after initial npm cache warm-up
-npx --offline modern-web-guidance search "responsive data table"
-```
-
-- **Disable telemetry permanently**: create `~/.mwgrc` (or a project-level `.mwgrc`) with `{"telemetry": false}`, or export `DISABLE_TELEMETRY=1` in your shell profile.
-- **Note on flag forwarding**: `modern-web-guidance install` forwards extra flags to `npx skills add`; use `DISABLE_TELEMETRY=1` together with `--no-telemetry` (rather than `--telemetry=false`) during `install`.

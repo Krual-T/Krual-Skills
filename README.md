@@ -6,7 +6,7 @@ Reusable agent skills for **Antigravity (AGY)** and **Codex**. Each subdirectory
 
 - **Writing**: `ai-writing-rules`, `chinese-pos-expression-audit`, `document-to-markdown`, `markdown-to-pdf`, `presentation-style`
 - **Research**: `research`, `research-starter-kit`, `pytorch-patterns`
-- **Engineering**: `write-technical-design`, `write-tests`, `orchestrate-subagents`, `product-management`, `langfuse`, `develop-dsh-plugins`
+- **Engineering**: `write-technical-design`, `write-tests`, `product-management`, `langfuse`, `develop-dsh-plugins`
 - **Methodology**: `find-methodology`
 
 ## Selective Installation (Symlink)
@@ -20,4 +20,4 @@ ln -s ~/Projects/Krual-Skills/skills/write-technical-design .agents/skills/write
 
 ## External Skills
 
-Upstream skills maintained and installed via official CLIs or marketplaces (not vendored into `skills/`) are documented in [EXTERNAL_SKILLS.md](./EXTERNAL_SKILLS.md), including **Modern Web Guidance**.
+Upstream skills and CLI tools maintained and installed via official package managers (not vendored into `skills/`) are documented in [EXTERNAL_SKILLS.md](./EXTERNAL_SKILLS.md), including **Chrome DevTools CLI/MCP**.
