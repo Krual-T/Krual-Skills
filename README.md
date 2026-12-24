@@ -6,7 +6,7 @@ Reusable agent skills for **Antigravity (AGY)** and **Codex**. Each subdirectory
 
 - **Writing**: `ai-writing-rules`, `chinese-pos-expression-audit`, `document-to-markdown`, `markdown-to-pdf`, `presentation-style`
 - **Research**: `research`, `research-starter-kit`, `pytorch-patterns`
-- **Engineering**: `write-technical-design`, `orchestrate-subagents`, `product-management`, `langfuse`, `develop-dsh-plugins`
+- **Engineering**: `write-technical-design`, `write-tests`, `orchestrate-subagents`, `product-management`, `langfuse`, `develop-dsh-plugins`
 - **Methodology**: `find-methodology`
 
 ## Selective Installation (Symlink)
