@@ -12,6 +12,7 @@
   <img alt="15 个技能" src="https://img.shields.io/badge/Skills-15%20%E4%B8%AA%E6%A8%A1%E5%9D%97-064E3B?style=flat-square">
   <img alt="原生宿主" src="https://img.shields.io/badge/%E5%8E%9F%E7%94%9F%E5%AE%BF%E4%B8%BB-Antigravity%20%7C%20Codex-111827?style=flat-square">
   <img alt="内容形态" src="https://img.shields.io/badge/%E5%86%85%E5%AE%B9-%E8%84%9A%E6%9C%AC%20%2B%20%E6%B5%8B%E8%AF%95%20%2B%20%E6%96%B9%E6%B3%95%E8%AE%BA-111827?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-111827?style=flat-square"></a>
 </p>
 
 <br />

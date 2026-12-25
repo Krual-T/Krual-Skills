@@ -12,6 +12,7 @@ Built natively for **Antigravity (AGY)** and **Codex** (pure-Markdown skills als
   <img alt="15 Skills" src="https://img.shields.io/badge/Skills-15%20Modules-064E3B?style=flat-square">
   <img alt="Hosts" src="https://img.shields.io/badge/Native%20Hosts-Antigravity%20%7C%20Codex-111827?style=flat-square">
   <img alt="Backed" src="https://img.shields.io/badge/Includes-Scripts%2C%20Tests%20%26%20Specs-111827?style=flat-square">
+  <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-111827?style=flat-square"></a>
 </p>
 
 <br />
