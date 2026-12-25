@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}}</title>
+<style>{{CSS}}</style>
+</head>
+<body>
+<div class="stage"><main class="deck-viewport" id="viewport">{{SLIDES}}</main></div>
+<div class="controls" aria-label="演示控制栏">
+  <button class="ctrl-btn" id="prevBtn" title="上一页 (ArrowLeft)">← 上一页</button>
+  <div class="dots" aria-label="页码">{{DOTS}}</div>
+  <span class="ctrl-btn"><span id="currentPage">01</span> / <span id="totalPages">00</span></span>
+  <button class="ctrl-btn" id="nextBtn" title="下一页 (ArrowRight)">下一页 →</button>
+  <button class="ctrl-btn" id="overviewBtn" title="目录 (?)">目录</button>
+  <button class="ctrl-btn" id="notesBtn" title="演讲备注 (N)">演讲备注 (N)</button>
+</div>
+<aside class="notes-drawer" id="notesDrawer"><div class="notes-head"><span>演讲备注（N 开关）</span><span id="notesTitle"></span></div><div class="notes-body" id="notesBody"></div></aside>
+<div class="modal-mask" id="overviewMask"><div class="modal-panel"><div class="modal-head"><div class="modal-title">页面目录</div><button class="ctrl-btn" id="closeOverview">关闭</button></div><div class="overview-grid" id="overviewGrid"></div></div></div>
+<div class="modal-mask" id="infoMask"><div class="modal-panel"><div class="modal-head"><div class="modal-title" id="infoTitle"></div><button class="ctrl-btn" id="closeInfo">关闭</button></div><div class="modal-content" id="infoBody"></div></div></div>
+<script>{{JS}}</script>
+</body>
+</html>
