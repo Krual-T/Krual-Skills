@@ -373,8 +373,23 @@ def source_pointer(source: dict, record: dict) -> tuple[str, str] | None:
     return None
 
 
-def _collect_project_activity(target: date, start: datetime, end: datetime, work: Path) -> tuple[list[str], dict[str, dict]]:
+def _collect_project_activity(
+    target: date,
+    start: datetime,
+    end: datetime,
+    work: Path,
+    *,
+    project: Path | None = None,
+) -> tuple[list[str], dict[str, dict]]:
     excluded_path = SKILL / "sources/codex/excluded-threads.json"
+    if project is not None:
+        config = load_review_config(project)
+        configured = _config_path(
+            project,
+            str(config.get("sources", {}).get("excluded_threads_file") or "sources/codex/excluded-threads.json"),
+        )
+        if configured.is_file():
+            excluded_path = configured
     excluded = set(read_json(excluded_path).get("thread_ids", [])) if excluded_path.is_file() else set()
     if thread := os.environ.get("CODEX_THREAD_ID"):
         excluded.add(thread)
@@ -449,7 +464,7 @@ def collect_activity(project: Path, target: date, work: Path, start: datetime, e
                 if path.exists():
                     shutil.rmtree(path)
             coverage.append(f"飞书：采集失败（{type(exc).__name__}），勿视为没有活动")
-    source_coverage, _ = _collect_project_activity(target, start, end, work)
+    source_coverage, _ = _collect_project_activity(target, start, end, work, project=project)
     return coverage + source_coverage
 
 

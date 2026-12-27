@@ -111,6 +111,7 @@ def bootstrap(
     variables = {
         "owner_name": str(owner),
         "workspace_name": str(workspace_name),
+        "workspace_root": str(workspace),
         "git_handle": str(handle),
         "skills_root": str(skills_root),
     }
@@ -175,27 +176,34 @@ def bootstrap(
             ".agents/skills/dev-workflow/SKILL.md": "dev-workflow-SKILL.md",
         }
         for relative, template_name in codex_files.items():
+            destination = workspace / relative
             _record_file(
-                destination=workspace / relative,
+                destination=destination,
                 content=_render(TEMPLATE_ROOT / template_name, variables),
                 workspace=workspace,
                 report=report,
                 force=force,
                 dry_run=dry_run,
             )
-        for skill_name in ("write-dev-plan", "periodic-review", "html-slide-deck"):
-            source = skills_root / "skills" / skill_name
-            if not source.exists():
-                report["skipped"].append(f".agents/skills/{skill_name} (source missing)")
-                continue
-            _record_symlink(
-                destination=workspace / ".agents/skills" / skill_name,
-                target=source,
-                workspace=workspace,
-                report=report,
-                force=force,
-                dry_run=dry_run,
-            )
+            if relative.endswith(".py") and not dry_run and destination.is_file():
+                destination.chmod(destination.stat().st_mode | 0o111)
+
+    skill_names = ["write-dev-plan", "write-tests", "write-technical-design", "html-slide-deck", "ai-writing-rules"]
+    if with_review:
+        skill_names.append("periodic-review")
+    for skill_name in skill_names:
+        source = skills_root / "skills" / skill_name
+        if not source.exists():
+            report["skipped"].append(f".agents/skills/{skill_name} (source missing)")
+            continue
+        _record_symlink(
+            destination=workspace / ".agents/skills" / skill_name,
+            target=source,
+            workspace=workspace,
+            report=report,
+            force=force,
+            dry_run=dry_run,
+        )
 
     if not dry_run:
         workspace.mkdir(parents=True, exist_ok=True)

@@ -126,17 +126,27 @@ def _belongs(path: str, root: str) -> bool:
         return path.rstrip("/") == root.rstrip("/") or path.startswith(root.rstrip("/") + "/")
 
 
+def _is_umbrella_source(item: dict) -> bool:
+    return item.get("is_umbrella") is True or item.get("role") == "workspace"
+
+
 def _select_source(metadata: dict, source: dict, all_sources: list[dict] | None) -> dict | None:
     workspace_paths = [_path_from_uri(item) for item in _workspace_uris(metadata)]
     candidates = []
     for item in all_sources or [source]:
         roots = item.get("session_project_roots") or ([item["project_root"]] if item.get("project_root") else [])
-        matches = [root for root in roots if any(_belongs(path, root) for path in workspace_paths)]
-        if matches:
-            candidates.append((item, max(len(str(root)) for root in matches)))
+        matched_indices: list[int] = []
+        matched_lens: list[int] = []
+        for idx, path in enumerate(workspace_paths):
+            for root in roots:
+                if _belongs(path, root):
+                    matched_indices.append(idx)
+                    matched_lens.append(len(str(root)))
+        if matched_lens:
+            candidates.append((item, not _is_umbrella_source(item), max(matched_indices), max(matched_lens)))
     if not candidates:
         return None
-    return max(candidates, key=lambda pair: pair[1])[0]
+    return max(candidates, key=lambda row: (row[1], row[2], row[3]))[0]
 
 
 def _strip_wrappers(text: str, role: str) -> str:

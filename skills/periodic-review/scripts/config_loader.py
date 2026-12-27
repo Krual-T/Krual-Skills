@@ -111,11 +111,12 @@ def load_review_config(project: Path, config_path: Path | None = None) -> dict[s
     overrides = _read_yaml(candidate) if loaded else {}
     config = _deep_merge(DEFAULT_CONFIG, overrides)
 
-    # Old instances often only have the account registry. Preserve that
-    # compatibility while keeping a new zero-configuration workspace offline.
+    # Old instances often only have the Feishu account registry or scope file.
+    # Preserve that compatibility while keeping a brand-new workspace offline.
     if not loaded:
         accounts = project / "feishu/身份/accounts.yaml"
-        config["feishu"]["enabled"] = accounts.is_file()
+        scope = project / "feishu/scope.yaml"
+        config["feishu"]["enabled"] = accounts.is_file() or scope.is_file()
 
     # Be conservative about malformed optional sections supplied by callers.
     for section in ("workspace", "owner", "runner", "storage", "feishu", "sources", "review"):
@@ -152,17 +153,19 @@ def _relative_or_absolute(project: Path, value: str | None) -> Path | None:
 
 
 def _html_slide_skill(project: Path, config: dict[str, Any]) -> str:
-    configured = str(config.get("review", {}).get("html_slide_skill_path") or "")
-    candidates = []
+    configured = str(config.get("review", {}).get("html_slide_skill_path") or "").strip()
     if configured:
-        candidates.append(_relative_or_absolute(project, configured))
-    candidates.extend(
-        [
-            project / ".agents/skills/html-slide-deck/SKILL.md",
-            project / ".codex/skills/html-slide-deck/SKILL.md",
-            SKILL_ROOT.parent / "html-slide-deck/SKILL.md",
-        ]
-    )
+        candidate = _relative_or_absolute(project, configured)
+        if candidate and candidate.is_file():
+            return str(candidate)
+        if candidate and (candidate / "SKILL.md").is_file():
+            return str(candidate / "SKILL.md")
+        return configured
+    candidates = [
+        project / ".agents/skills/html-slide-deck/SKILL.md",
+        project / ".codex/skills/html-slide-deck/SKILL.md",
+        SKILL_ROOT.parent / "html-slide-deck/SKILL.md",
+    ]
     for candidate in candidates:
         if candidate and candidate.is_file():
             return str(candidate)

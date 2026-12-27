@@ -1,9 +1,23 @@
-model = "gpt-6"
-approval_policy = "on-request"
-sandbox_mode = "workspace-write"
+# Scoped Codex configuration for {{workspace_name}}
+model_instructions_file = "{{workspace_root}}/Soul.md"
+experimental_compact_prompt_file = "{{workspace_root}}/.codex/compact-prompt.md"
 
-[project]
-skills_dir = ".agents/skills"
+[[hooks.PreToolUse]]
+matcher = "^Bash$"
+[[hooks.PreToolUse.hooks]]
+type = "command"
+command = "{{workspace_root}}/.codex/codex-rg-guard.py"
+timeout = 10
 
-[hooks]
-pre_tool_use = ".codex/codex-rg-guard.py"
+[shell_environment_policy.set]
+RIPGREP_CONFIG_PATH = "{{workspace_root}}/.codex/rgrc"
+NO_COLOR = "1"
+FORCE_COLOR = "0"
+TERM = "dumb"
+PYTEST_ADDOPTS = "-q --tb=short --maxfail=5"
+npm_config_loglevel = "warn"
+npm_config_progress = "false"
+npm_config_fund = "false"
+npm_config_audit = "false"
+GIT_PAGER = "cat"
+PAGER = "cat"

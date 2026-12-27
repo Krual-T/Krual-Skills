@@ -1,6 +1,6 @@
 # Development rules
 
-This workspace uses the shared skills checkout at `{{skills_root}}`.
+Shared skills are linked under `.agents/skills/`.
 
 ## Working agreement
 

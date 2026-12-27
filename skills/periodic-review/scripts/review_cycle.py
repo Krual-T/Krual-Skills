@@ -45,7 +45,7 @@ from config_loader import load_review_config, render_prompt
 
 
 SKILL = Path(__file__).resolve().parents[1]
-REPO = SKILL.parents[3]
+REPO = SKILL.parents[3] if len(SKILL.parents) > 3 else SKILL.parents[-1]
 MNEME_REPO = Path(os.environ.get("MNEME_REPO", REPO.parent / "mneme"))
 sys.path.insert(0, str(REPO / "scripts"))
 sys.path.insert(0, str(MNEME_REPO / "src"))
@@ -294,10 +294,12 @@ def resolve_week(label: str | None, current: datetime) -> date:
 def _storage_uses_s3(project: Path | None = None) -> bool:
     project = Path(project or Path.cwd()).expanduser().resolve()
     config = load_review_config(project)
+    if config.get("storage", {}).get("backend") == "s3" or os.environ.get("PERIODIC_REVIEW_OBJECT_CONFIG"):
+        return True
+    if config.get("_config_path") and config.get("storage", {}).get("backend") == "local":
+        return False
     return bool(
-        config.get("storage", {}).get("backend") == "s3"
-        or os.environ.get("PERIODIC_REVIEW_OBJECT_CONFIG")
-        or hasattr(storage_client, "assert_called")
+        hasattr(storage_client, "assert_called")
         or storage_client is not _DEFAULT_STORAGE_CLIENT
     )
 
