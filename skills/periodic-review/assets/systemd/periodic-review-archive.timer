@@ -1,0 +1,11 @@
+[Unit]
+Description=Archive the closed workspace day at 23:30
+
+[Timer]
+OnCalendar=*-*-* 23:30:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1min
+Unit=periodic-review-archive.service
+
+[Install]
+WantedBy=timers.target

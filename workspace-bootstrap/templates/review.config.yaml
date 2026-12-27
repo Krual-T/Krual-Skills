@@ -1,0 +1,38 @@
+schema_version: 1
+workspace:
+  name: "{{workspace_name}}"
+  memory_dir: "memory"
+  data_dir: "data"
+  tmp_dir: "tmp"
+owner:
+  name: "{{owner_name}}"
+  git_branch_prefix: "user/{{git_handle}}"
+runner:
+  harness: "antigravity"
+  model: "gemini-4-neon-high"
+  lock_model: false
+  agy_bin: ""
+  yard_mcp_bin: ""
+  yard_endpoint: "http://127.0.0.1:18788/yard/mcp"
+storage:
+  backend: "local"
+  object_store_config: ""
+  object_store_script: ""
+feishu:
+  enabled: false
+  accounts_file: "feishu/身份/accounts.yaml"
+  scope_file: "feishu/scope.yaml"
+  default_profile: ""
+  work_bundle_kind: "work-weekly"
+  notify_on_missing_recording: true
+sources:
+  projects_file: "sources/projects.json"
+  excluded_threads_file: "sources/codex/excluded-threads.json"
+review:
+  timezone: "Asia/Shanghai"
+  weekly_report_guide: ""
+  baseline_path: ""
+  prompt_overrides_dir: ""
+  asr_glossary: []
+  html_slide_skill_path: ""
+  core_methods_paths: []

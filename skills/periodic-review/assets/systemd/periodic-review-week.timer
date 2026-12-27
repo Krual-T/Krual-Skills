@@ -1,0 +1,11 @@
+[Unit]
+Description=Prepare the workspace weekly review at Saturday 20:30
+
+[Timer]
+OnCalendar=Sat *-*-* 20:30:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1min
+Unit=periodic-review-week.service
+
+[Install]
+WantedBy=timers.target

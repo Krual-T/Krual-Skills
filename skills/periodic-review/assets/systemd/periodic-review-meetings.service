@@ -1,0 +1,20 @@
+[Unit]
+Description=Harvest Feishu meeting artifacts and slice them with Gemini Neon
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/<workspace>
+ExecStart=/usr/bin/env bash %h/<skills-root>/skills/periodic-review/scripts/run_codex_automation.sh harvest-meetings
+TimeoutStartSec=2h
+Nice=10
+ProtectSystem=strict
+ReadWritePaths=%h/<workspace> %h/.cache/uv %h/.lark-cli %h/.gemini %h/.config %h/.local %h/.ssh
+EnvironmentFile=-%h/.config/periodic-review/env
+ReadOnlyPaths=%h/<workspace>/.git
+PrivateTmp=true
+NoNewPrivileges=true
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+RestrictSUIDSGID=true
+LockPersonality=true

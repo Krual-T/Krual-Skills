@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "description": "Permissions needed by optional periodic review collectors and Agent Yard integrations.",
+  "scopes": {
+    "tenant": [
+      "im:message",
+      "im:message:send_as_bot",
+      "calendar:calendar:read",
+      "calendar:calendar.event:read",
+      "vc:meeting.search:read",
+      "vc:note:read",
+      "minutes:minutes.artifacts:read",
+      "task:task:read",
+      "search:docs:read",
+      "drive:drive",
+      "contact:user.base:readonly"
+    ],
+    "user": [
+      "offline_access",
+      "calendar:calendar:read",
+      "calendar:calendar.event:read",
+      "vc:meeting.search:read",
+      "vc:note:read",
+      "minutes:minutes.artifacts:read",
+      "task:task:read",
+      "search:docs:read",
+      "drive:drive",
+      "component:selector",
+      "component:user_profile",
+      "contact:user.base:readonly",
+      "im:message",
+      "im:message:send_as_bot"
+    ]
+  }
+}
