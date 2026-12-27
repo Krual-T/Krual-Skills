@@ -240,7 +240,12 @@ class BootstrapContractTests(unittest.TestCase):
         current_test = Path(__file__).resolve()
         leaked = {}
         for path in files:
-            if not path.exists() or path.resolve() == current_test:
+            if (
+                not path.exists()
+                or path.resolve() == current_test
+                or "__pycache__" in path.parts
+                or path.suffix == ".pyc"
+            ):
                 continue
             text = path.read_text(encoding="utf-8", errors="ignore")
             hits = [token for token in forbidden if token in text]
