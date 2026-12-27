@@ -18,11 +18,26 @@ case "$PERIOD" in
   *) echo "usage: $0 archive-day [YYYY-MM-DD|--date ...] | harvest-meetings [ISO|--lookback-hours ...] | bundle-prep [--now ISO] | prep-meeting [ISO] | bundle-week [--cutoff ISO] | prep-week [ISO] | bundle-month | bundle-year | show-week ..." >&2; exit 2 ;;
 esac
 
-SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-REPO_ROOT="$(git -C "$SCRIPT_DIR" rev-parse --show-toplevel 2>/dev/null || dirname "$(dirname "$SCRIPT_DIR")")"
-cd "$REPO_ROOT"
+SCRIPT_DIR="$(cd -P "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+if [[ -n "${PERIODIC_REVIEW_WORKSPACE:-}" ]]; then
+  WORKSPACE_ROOT="$(cd -P "$PERIODIC_REVIEW_WORKSPACE" && pwd)"
+elif [[ -f "$PWD/review.config.yaml" || -d "$PWD/memory" ]]; then
+  WORKSPACE_ROOT="$(cd -P "$PWD" && pwd)"
+else
+  LOGICAL_DIR="$(cd -L "$(dirname "${BASH_SOURCE[0]}")" && pwd -L)"
+  WORKSPACE_ROOT="$(git -C "$LOGICAL_DIR" rev-parse --show-toplevel 2>/dev/null || cd -P "$PWD" && pwd)"
+fi
+cd "$WORKSPACE_ROOT"
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$HOME/.npm-global/bin:$PATH"
 export PYTHONDONTWRITEBYTECODE=1
 umask 077
-PYTHON_BIN="${PERIODIC_REVIEW_PYTHON:-python3}"
-exec "$PYTHON_BIN" "$SCRIPT_DIR/review_cycle.py" "$COMMAND" "${ARGS[@]}"
+
+if [[ -n "${PERIODIC_REVIEW_PYTHON:-}" ]]; then
+  exec "$PERIODIC_REVIEW_PYTHON" "$SCRIPT_DIR/review_cycle.py" "$COMMAND" "${ARGS[@]}"
+elif [[ -x "$WORKSPACE_ROOT/.venv/bin/python" ]] && "$WORKSPACE_ROOT/.venv/bin/python" -c "import yaml" 2>/dev/null; then
+  exec "$WORKSPACE_ROOT/.venv/bin/python" "$SCRIPT_DIR/review_cycle.py" "$COMMAND" "${ARGS[@]}"
+elif command -v uv >/dev/null 2>&1 && [[ -f "$WORKSPACE_ROOT/pyproject.toml" ]]; then
+  exec uv run --project "$WORKSPACE_ROOT" python "$SCRIPT_DIR/review_cycle.py" "$COMMAND" "${ARGS[@]}"
+else
+  exec python3 "$SCRIPT_DIR/review_cycle.py" "$COMMAND" "${ARGS[@]}"
+fi
