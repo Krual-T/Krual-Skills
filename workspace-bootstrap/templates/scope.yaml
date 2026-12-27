@@ -1,0 +1,8 @@
+schema_version: 1
+auto_discover_unmuted: false
+personal:
+  open_ids: []
+  chat_ids: []
+blacklist:
+  chat_ids: []
+  name_patterns: []

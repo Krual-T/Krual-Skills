@@ -1,0 +1,14 @@
+[Unit]
+Description=Harvest meetings at four daily checkpoints
+
+[Timer]
+OnCalendar=*-*-* 12:30:00 Asia/Shanghai
+OnCalendar=*-*-* 15:30:00 Asia/Shanghai
+OnCalendar=*-*-* 18:30:00 Asia/Shanghai
+OnCalendar=*-*-* 21:30:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1min
+Unit=periodic-review-meetings.service
+
+[Install]
+WantedBy=timers.target

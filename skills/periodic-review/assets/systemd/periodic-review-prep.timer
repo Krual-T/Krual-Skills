@@ -1,0 +1,11 @@
+[Unit]
+Description=Prepare sync meetings on Sunday Tuesday Thursday
+
+[Timer]
+OnCalendar=Sun,Tue,Thu *-*-* 21:00:00 Asia/Shanghai
+Persistent=true
+AccuracySec=1min
+Unit=periodic-review-prep.service
+
+[Install]
+WantedBy=timers.target

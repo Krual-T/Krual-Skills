@@ -9,7 +9,7 @@ Built natively for **Antigravity (AGY)** and **Codex** (pure-Markdown skills als
 [English](README.md) · [简体中文](README.zh-CN.md) · [External CLI Skills](EXTERNAL_SKILLS.md)
 
 <p>
-  <img alt="15 Skills" src="https://img.shields.io/badge/Skills-15%20Modules-064E3B?style=flat-square">
+  <img alt="17 Skills" src="https://img.shields.io/badge/Skills-17%20Modules-064E3B?style=flat-square">
   <img alt="Hosts" src="https://img.shields.io/badge/Native%20Hosts-Antigravity%20%7C%20Codex-111827?style=flat-square">
   <img alt="Backed" src="https://img.shields.io/badge/Includes-Scripts%2C%20Tests%20%26%20Specs-111827?style=flat-square">
   <a href="LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-111827?style=flat-square"></a>
@@ -17,7 +17,7 @@ Built natively for **Antigravity (AGY)** and **Codex** (pure-Markdown skills als
 
 <br />
 
-<img src="assets/hero-stack.svg" alt="Krual-Skills 15 standalone SKILL.md modules across four domains" width="100%" />
+<img src="assets/hero-stack.svg" alt="Krual-Skills 17 standalone SKILL.md modules across four domains" width="100%" />
 
 </div>
 
@@ -36,13 +36,15 @@ This repository is not a dump of one-line system prompts. If you only try three 
 
 ---
 
-## All 15 Skills
+## All 17 Skills
 
 ### Engineering & Product
 
 | Skill | Contains | When to use |
 | --- | --- | --- |
 | [`write-tests`](skills/write-tests/SKILL.md) | Methodology + Checklists | Spec-driven boundary tests, dual-worktree dev/test blind isolation, `tests/AGENTS.md` setup |
+| [`write-dev-plan`](skills/write-dev-plan/SKILL.md) | Execution-plan guide | Contract-first plans for cross-module changes, migrations, and delegated work |
+| [`periodic-review`](skills/periodic-review/SKILL.md) | **Python scripts + prompts + systemd templates** | Config-driven local review archiving, meeting slices, and weekly/monthly/yearly bundles |
 | [`write-technical-design`](skills/write-technical-design/SKILL.md) | Template + Validation Cases | Writing or reviewing HLD/LLD technical specs, contracts, failure states, and reuse checks |
 | [`develop-dsh-plugins`](skills/develop-dsh-plugins/SKILL.md) | **Python Scripts** + Templates + Refs | Developing, verifying, promoting, and rolling back persistent DSH/Cordis plugin packages |
 | [`langfuse`](skills/langfuse/SKILL.md) | 13 Operational Refs | Tracing, prompt/dataset management, LLM-as-a-judge evals, and CI/CD in Langfuse |
@@ -69,6 +71,12 @@ This repository is not a dump of one-line system prompts. If you only try three 
 | [`find-methodology`](skills/find-methodology/SKILL.md) | 13 Thinking Frameworks | Unblocking analysis with Socratic inquiry, first principles, steelmanning, or minimum experiments |
 | [External Skills](EXTERNAL_SKILLS.md) | Upstream CLI Guide | Package-manager-installed tools & skills (official **Chrome DevTools CLI/MCP** + SSH debugging) |
 
+### Workspace setup
+
+| Package | Contains | When to use |
+| --- | --- | --- |
+| [`workspace-bootstrap`](workspace-bootstrap/README.md) | Bootstrap CLI, templates, and Feishu scope manifest | Create a new workspace shell with idempotent rules, review config, and optional Codex guards |
+
 ---
 
 ## Install Only What a Project Needs
@@ -82,6 +90,8 @@ git clone https://github.com/Krual-T/Krual-Skills.git ~/Projects/Krual-Skills
 mkdir -p .agents/skills
 ln -s ~/Projects/Krual-Skills/skills/write-tests .agents/skills/write-tests
 ln -s ~/Projects/Krual-Skills/skills/ai-writing-rules .agents/skills/ai-writing-rules
+ln -s ~/Projects/Krual-Skills/skills/write-dev-plan .agents/skills/write-dev-plan
+ln -s ~/Projects/Krual-Skills/skills/periodic-review .agents/skills/periodic-review
 ```
 
 <details>

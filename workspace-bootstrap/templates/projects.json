@@ -1,0 +1,6 @@
+{
+  "schema_version": 2,
+  "rollout_status": "active",
+  "enabled_from": "1970-01-01",
+  "sources": []
+}
